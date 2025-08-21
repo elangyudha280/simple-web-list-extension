@@ -1,26 +1,44 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --custom-neutral-900:hsl(227, 75%, 14%);
+  --custom-neutral-800:hsl(226, 25%, 17%)
+  --custom-neutral-700:hsl(225, 23%, 24%);
+  --custom-neutral-600:hsl(226, 11%, 37%);
+  --custom-neutral-300:hsl(217, 61%, 90%);
+  --custom-neutral-200:hsl(0, 0%, 93%);
+  --custom-neutral-100:hsl(200, 60%, 99%);
+  --custom-red-400:hsl(3, 86%, 64%);
+  --custom-red-500:hsl(3, 71%, 56%);
+  --custom-red-700:hsl(3, 77%, 44%)
 }
 
-@theme inline {
+
+.dark {
+  --background: #171717;
+  --foreground: #ffffff;
+}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+  }
+}
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  
 }
